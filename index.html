@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chocolate Day Surprise</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #3e2723, #8d6e63);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    .wish {
+      padding: 40px 20px;
+      font-size: 2.2em;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px #000;
+    }
+    .btn {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background: #ff4081;
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 15px #000;
+    }
+    .slideshow {
+      position: relative;
+      height: 70vh;
+      display: none;
+    }
+    .slide {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      animation: fade 2s;
+    }
+    .slide img {
+      max-height: 50vh;
+      margin-top: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #fff;
+    }
+    .caption {
+      font-size: 1.5em;
+      margin-top: 15px;
+      font-weight: bold;
+      text-shadow: 2px 2px 5px #000;
+    }
+    @keyframes fade {
+      from {opacity: .4} 
+      to {opacity: 1}
+    }
+    /* Confetti style */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background: pink;
+      animation: fall 4s linear infinite;
+    }
+    @keyframes fall {
+      0% {transform: translateY(-10vh);}
+      100% {transform: translateY(110vh);}
+    }
+    audio {display: none;}
+  </style>
+</head>
+<body>
+  <!-- First Wish -->
+  <div class="wish">💖 Happy Chocolate Day My Sweetheart 💖</div>
+  <button class="btn" onclick="startSurprise()">Click for Surprise 🎁</button>
+
+  <!-- Slideshow -->
+  <div class="slideshow" id="slideshow">
+    <div class="slide">
+      <img src="choco1.gif" alt="Chocolate">
+      <div class="caption">"Tum meri zindagi ki sabse meethi chocolate ho 🍫❤️"</div>
+    </div>
+    <div class="slide">
+      <img src="choco2.gif" alt="Chocolate Love">
+      <div class="caption">"Har bite mein tumhari yaad aati hai 😘"</div>
+    </div>
+    <div class="slide">
+      <img src="choco3.gif" alt="Chocolate Heart">
+      <div class="caption">"Chocolate Day par tum meri sabse sweet gift ho 💞"</div>
+    </div>
+  </div>
+
+  <!-- Background Song -->
+  <audio id="song" autoplay loop>
+    <source src="romantic_song.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function startSurprise() {
+      // Play song
+      document.getElementById("song").play();
+
+      // Show confetti (chocolates/balloons effect)
+      for (let i = 0; i < 30; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = ["#ff4081","#ffeb3b","#8bc34a","#795548"][Math.floor(Math.random()*4)];
+        confetti.style.animationDuration = (Math.random()*3+2) + "s";
+        document.body.appendChild(confetti);
+      }
+
+      // Show slideshow after short delay
+      setTimeout(() => {
+        document.getElementById("slideshow").style.display = "block";
+        showSlides();
+      }, 3000);
+    }
+
+    let slideIndex = 0;
+    function showSlides() {
+      let slides = document.getElementsByClassName("slide");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+      }
+      slideIndex++;
+      if (slideIndex > slides.length) {slideIndex = 1}    
+      slides[slideIndex-1].style.display = "block";  
+      setTimeout(showSlides, 4000); // 4 seconds per slide
+    }
+  </script>
+</body>
+</html>
